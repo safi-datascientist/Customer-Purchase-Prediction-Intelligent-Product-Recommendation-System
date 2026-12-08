@@ -5,11 +5,10 @@ An end-to-end machine learning system that combines **customer purchase predicti
 The project is designed for e-commerce scenarios where businesses want to predict whether a customer is likely to purchase and recommend similar products based on historical purchasing behavior.
 
 ---
-# APP URL
-https://isnght-5gbcupz34-acme-4a68.vercel.app/
+🌐 **Live Application:** 
+[INSIGHT AI](https://isnght-mijhta1qx-acme-4a68.vercel.app)
 
-# API URL
-https://product-recomendation-and-customer-purchase-syestem.fastapicloud.dev/
+[API LINK](https://product-recomendation-and-customer-purchase-syestem.fastapicloud.dev)
 
 This project consists of two major machine learning components:
 
