@@ -1,209 +1,235 @@
-# AI-Powered E-Commerce Customer Purchase Prediction & Product Recommendation System
+# Insight AI — Customer Purchase Prediction & Product Recommendation
 
-An end-to-end machine learning system that combines **customer purchase prediction** and **product recommendation** into a single FastAPI application.
+<div align="center">
 
-The project is designed for e-commerce scenarios where businesses want to predict whether a customer is likely to purchase and recommend similar products based on historical purchasing behavior.
+### Predict customer intent. Discover product connections.
+
+**An end-to-end machine learning platform combining customer purchase prediction and intelligent product recommendations for e-commerce applications.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-3B82F6?style=for-the-badge&logo=vercel&logoColor=white)](https://isnght-mijhta1qx-acme-4a68.vercel.app)
+
+[![Python](https://img.shields.io/badge/Python-ML%20Backend-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-Model-189F7A?style=for-the-badge)](https://xgboost.readthedocs.io/)
+
+[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [API Reference](#-api-reference) · [Roadmap](#-roadmap)
+
+</div>
 
 ---
-🌐 **Live Application:** 
-[INSIGHT AI](https://isnght-mijhta1qx-acme-4a68.vercel.app)
 
-[API LINK](https://product-recomendation-and-customer-purchase-syestem.fastapicloud.dev)
+## 🛍️ Overview
 
-This project consists of two major machine learning components:
+**Insight AI** is an end-to-end machine learning platform designed to help e-commerce businesses understand customer purchasing behavior and discover relationships between products.
+
+Instead of treating purchase prediction and product recommendations as separate problems, Insight AI brings both capabilities together in a single FastAPI application.
+
+The platform consists of two machine learning components:
+
+- **Customer Purchase Prediction:** Analyzes website browsing behavior to estimate whether a visitor is likely to complete a purchase.
+- **Product Recommendation:** Uses historical transaction data and cosine similarity to identify products related to a selected item.
+
+The system also provides purchase probabilities, prediction confidence, model performance metrics, and product similarity scores through REST API endpoints.
+
+> 🌐 **Explore the application:** [Insight AI — Live Demo](https://isnght-mijhta1qx-acme-4a68.vercel.app)
+
+> ⚙️ **Backend API:** [FastAPI Application](https://product-recomendation-and-customer-purchase-syestem.fastapicloud.dev)
+
+---
+
+## ✨ Features
+
+| | Feature | Description |
+|---|---|---|
+| 🧠 | **Purchase Prediction** | Predicts whether an online visitor is likely to generate revenue. |
+| 🤖 | **Multiple ML Algorithms** | Compares five classification algorithms to identify the best-performing model. |
+| 🎯 | **Automatic Model Selection** | Selects the final prediction model based on F1 Score. |
+| 📊 | **Purchase Probability** | Returns the estimated probability of a customer making a purchase. |
+| 🔍 | **Prediction Confidence** | Provides confidence information alongside predictions. |
+| 🛒 | **Product Recommendations** | Finds similar products using historical purchasing patterns. |
+| 📐 | **Cosine Similarity** | Measures relationships between products using customer interaction vectors. |
+| 📈 | **Model Evaluation** | Reports accuracy, precision, recall, and F1 Score. |
+| ⚡ | **Fast REST API** | Provides prediction and recommendation endpoints through FastAPI. |
+| 📚 | **API Documentation** | Automatically generated interactive Swagger documentation. |
+| 💾 | **Model Serialization** | Loads the saved prediction and recommendation system without retraining. |
+| ❤️ | **Health Monitoring** | Provides an API health endpoint to check system availability. |
+
+---
+
+## 🏗️ Architecture
+
+Insight AI combines two independent machine learning workflows behind a unified FastAPI backend.
+
+```mermaid
+flowchart TB
+    U[User] --> F[Insight AI Frontend]
+    F --> API[FastAPI Backend]
+
+    API --> P[Customer Purchase Prediction]
+    API --> R[Product Recommendation]
+
+    subgraph Prediction Pipeline
+        D1[Online Shoppers Intention]
+        D1 --> PP[Preprocessing]
+        PP --> ML[ML Model Comparison]
+        ML --> BEST[Best Model Selection]
+        BEST --> PR[Purchase Prediction]
+        PR --> PROB[Purchase Probability]
+    end
+
+    subgraph Recommendation Pipeline
+        D2[Online Retail Dataset]
+        D2 --> CLEAN[Data Cleaning]
+        CLEAN --> MATRIX[Customer-Product Matrix]
+        MATRIX --> TRANS[Product-Customer Matrix]
+        TRANS --> SIM[Cosine Similarity]
+        SIM --> TOP[Top-N Recommendations]
+    end
+
+    P --> Prediction Pipeline
+    R --> Recommendation Pipeline
+
+    PROB --> API
+    TOP --> API
+    API --> F
+```
+
+### How It Works
+
+**1. Customer Purchase Prediction**
+
+1. Customer browsing data is submitted to the API.
+2. Input features pass through the preprocessing pipeline.
+3. The selected classification model analyzes the visitor's behavior.
+4. The system generates a purchase prediction and probability.
+5. The API returns the result along with model information.
+
+**2. Product Recommendation**
+
+1. Historical transaction data is cleaned.
+2. A customer-product interaction matrix is generated.
+3. The matrix is transposed to create product-customer interaction vectors.
+4. Cosine similarity measures relationships between products.
+5. The system retrieves the most similar products.
+6. Top-N recommendations are returned with descriptions and similarity scores.
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Python |
+| **Data Processing** | Pandas, NumPy |
+| **Machine Learning** | Scikit-learn |
+| **Gradient Boosting** | XGBoost |
+| **Preprocessing** | OneHotEncoder, MinMaxScaler |
+| **Feature Selection** | SelectKBest, Chi-Square |
+| **Recommendation Algorithm** | Cosine Similarity |
+| **Backend** | FastAPI |
+| **API Validation** | Pydantic |
+| **ASGI Server** | Uvicorn |
+| **Model Serialization** | Pickle |
+| **Datasets** | Online Shoppers Intention, Online Retail |
+
+---
+
+## 🧠 Machine Learning Components
 
 ### 1. Customer Purchase Prediction
 
-The purchase prediction component uses the **Online Shoppers Intention** dataset to predict whether an online visitor will generate revenue.
+The purchase prediction component uses the **Online Shoppers Intention** dataset to classify whether a website visitor will generate revenue.
 
-Several classification algorithms are trained and evaluated:
+#### Classification Algorithms
 
-* Logistic Regression
-* Decision Tree
-* Random Forest
-* Gradient Boosting
-* XGBoost
+Five classification algorithms are trained and compared:
 
-The models are evaluated using:
+| Model | Approach |
+|---|---|
+| Logistic Regression | Linear classification |
+| Decision Tree | Rule-based classification |
+| Random Forest | Ensemble learning |
+| Gradient Boosting | Sequential boosting |
+| XGBoost | Optimized gradient boosting |
 
-* Accuracy
-* Precision
-* Recall
-* F1 Score
+The final model is selected according to its F1 Score.
 
-The model with the best F1 Score is selected as the final purchase prediction model.
+#### Input Features
 
-The system can also return:
+The dataset includes customer browsing and session information:
 
-* Purchase prediction
-* Purchase probability
-* Prediction confidence
-* Selected model
-* Model performance metrics
+- Administrative and Administrative Duration
+- Informational and Informational Duration
+- Product Related and Product Related Duration
+- Bounce Rates
+- Exit Rates
+- Page Values
+- Special Day
+- Month
+- Operating Systems
+- Browser
+- Region
+- Traffic Type
+- Visitor Type
+- Weekend
+
+**Target Variable:** `Revenue`
+
+#### Preprocessing Pipeline
+
+```text
+Raw Dataset
+     ↓
+Train/Test Split
+     ↓
+Categorical Encoding
+     ↓
+Numerical Scaling
+     ↓
+Feature Selection
+     ↓
+Model Training
+     ↓
+Model Evaluation
+     ↓
+Best Model Selection
+     ↓
+Purchase Prediction
+```
+
+Preprocessing techniques:
+
+- `OneHotEncoder` for categorical features.
+- `MinMaxScaler` for numerical features.
+- `SelectKBest` with Chi-Square for feature selection.
+
+#### Prediction Output
+
+The system can return:
+
+- Purchase prediction
+- Purchase probability
+- Prediction confidence
+- Selected model
+- Model performance metrics
 
 ---
 
-### 2. Product Recommendation
+### 2. Product Recommendation System
 
-The recommendation component uses the **Online Retail** dataset.
+The recommendation component uses the **Online Retail** transactional dataset.
 
-The system creates a customer-product interaction matrix based on product quantities purchased by customers.
+It identifies relationships between products based on historical customer purchasing behavior.
 
-The workflow is:
+Rather than recommending products based only on their descriptions, the system analyzes customer-product interactions.
+
+#### Recommendation Workflow
 
 ```text
-Online Retail Data
+Online Retail Dataset
         ↓
 Data Cleaning
-        ↓
-Customer-Product Matrix
-        ↓
-Product-Customer Matrix
-        ↓
-Cosine Similarity
-        ↓
-Similar Products
-        ↓
-Top-N Recommendations
-```
-
-When a product's StockCode is provided, the system finds products with the highest similarity and returns their:
-
-* StockCode
-* Description
-* Similarity Score
-
----
-
-# 🚀 Features
-
-* Customer purchase prediction
-* Multiple machine learning algorithms
-* Automatic best-model selection
-* Purchase probability
-* Prediction confidence
-* Product recommendation
-* Cosine similarity
-* Customer-product interaction matrix
-* Model performance metrics
-* FastAPI REST API
-* API health monitoring
-* Swagger API documentation
-* Single serialized machine-learning system
-
----
-
-# 🧠 Machine Learning Models
-
-The following classification models are compared:
-
-| Model               | Purpose        |
-| ------------------- | -------------- |
-| Logistic Regression | Classification |
-| Decision Tree       | Classification |
-| Random Forest       | Classification |
-| Gradient Boosting   | Classification |
-| XGBoost             | Classification |
-
-The final model is selected according to the highest **F1 Score**.
-
----
-
-# 📊 Datasets
-
-## Online Shoppers Intention
-
-The Online Shoppers Intention dataset contains information about users' browsing behavior on an e-commerce website.
-
-Examples of features include:
-
-* Administrative
-* Administrative Duration
-* Informational
-* Informational Duration
-* Product Related
-* Product Related Duration
-* Bounce Rates
-* Exit Rates
-* Page Values
-* Special Day
-* Month
-* Operating Systems
-* Browser
-* Region
-* Traffic Type
-* Visitor Type
-* Weekend
-
-### Target
-
-```text
-Revenue
-```
-
-The target indicates whether the visitor completed a purchase.
-
----
-
-## Online Retail
-
-The Online Retail dataset contains transaction information from an online retailer.
-
-Important columns include:
-
-* InvoiceNo
-* StockCode
-* Description
-* Quantity
-* InvoiceDate
-* UnitPrice
-* CustomerID
-* Country
-
-The dataset is cleaned before creating the recommendation system.
-
----
-
-# ⚙️ Data Processing
-
-## Purchase Prediction
-
-The purchase prediction pipeline performs:
-
-```text
-Raw Data
-   ↓
-Train/Test Split
-   ↓
-Categorical Encoding
-   ↓
-Feature Scaling
-   ↓
-Feature Selection
-   ↓
-Machine Learning Model
-   ↓
-Prediction
-```
-
-Categorical features are encoded using `OneHotEncoder`.
-
-Numerical features are scaled using `MinMaxScaler`.
-
-Feature selection is performed using:
-
-```text
-SelectKBest + Chi-Square
-```
-
----
-
-## Product Recommendation
-
-The recommendation system performs:
-
-```text
-Raw Transactions
         ↓
 Remove Missing Customer IDs
         ↓
@@ -213,21 +239,85 @@ Remove Invalid Prices
         ↓
 Remove Cancelled Orders
         ↓
-Create Customer-Product Matrix
+Customer-Product Matrix
         ↓
 Transpose Matrix
         ↓
-Calculate Cosine Similarity
+Cosine Similarity
         ↓
-Generate Top-N Recommendations
+Find Similar Products
+        ↓
+Top-N Recommendations
 ```
+
+#### Recommendation Methodology
+
+**Customer-Product Interaction Matrix**
+
+A matrix is constructed using customers as rows, products as columns, and purchased quantities as interaction values.
+
+**Product-Customer Matrix**
+
+The interaction matrix is transposed so that each product is represented by its customer interaction vector.
+
+**Cosine Similarity**
+
+Cosine similarity measures the similarity between product interaction vectors.
+
+\[
+\text{Similarity}(A,B)=
+\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+**Top-N Recommendations**
+
+When a product `StockCode` is provided, the system retrieves products with the highest similarity scores.
+
+Each recommendation includes:
+
+- StockCode
+- Product Description
+- Similarity Score
 
 ---
 
-# 🏗️ Project Structure
+## 📊 Datasets
+
+### Online Shoppers Intention
+
+Used for customer purchase prediction.
+
+The dataset contains browsing behavior and session-level information from online visitors.
+
+**Target:** `Revenue`
+
+The target indicates whether a visitor completed a purchase.
+
+### Online Retail
+
+Used for product recommendations.
+
+The dataset contains historical retail transactions.
+
+| Column | Description |
+|---|---|
+| InvoiceNo | Transaction identifier |
+| StockCode | Product identifier |
+| Description | Product description |
+| Quantity | Purchased quantity |
+| InvoiceDate | Transaction date |
+| UnitPrice | Product unit price |
+| CustomerID | Customer identifier |
+| Country | Customer country |
+
+The dataset is cleaned before generating the customer-product interaction matrix.
+
+---
+
+## 📁 Project Structure
 
 ```text
-projects prot/
+Insight-AI/
 │
 ├── model/
 │   ├── __init__.py
@@ -243,78 +333,103 @@ projects prot/
 ├── app.py
 ├── fix_pickle.py
 ├── check_models.py
+│
 ├── customer_purchase_recommendation.pkl
 ├── Online Retail.xlsx
 ├── top_10_recommendations.csv
+│
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-# 🔧 Installation
+## 🚀 Quick Start
 
-Clone or download the project and open a terminal inside the project directory.
+### Prerequisites
 
-Create a virtual environment:
+- Python 3.10+
+- pip
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/safi-datascientist/REPOSITORY-NAME.git
+
+cd REPOSITORY-NAME
+```
+
+Replace `REPOSITORY-NAME` with your actual GitHub repository name.
+
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv50
 ```
 
-Activate it on Windows PowerShell:
+Activate it:
+
+**Windows PowerShell**
 
 ```powershell
 .\venv50\Scripts\Activate.ps1
 ```
 
-Install the required packages:
+**macOS / Linux**
+
+```bash
+source venv50/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-# ▶️ Running the API
-
-After activating the virtual environment, start the FastAPI server:
+### 4. Run the API
 
 ```bash
 uvicorn app:app --reload
 ```
 
-The API will run at:
+The API will be available at:
 
 ```text
 http://127.0.0.1:8000
 ```
 
----
+### 5. Open API Documentation
 
-# 📚 API Documentation
-
-FastAPI automatically provides interactive Swagger documentation.
-
-Open:
+Visit:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-You can use Swagger UI to test the prediction and recommendation endpoints directly.
+Use Swagger UI to test purchase prediction and product recommendation endpoints.
 
 ---
 
-# 🔗 API Endpoints
+## 📡 API Reference
 
-## Home
+The FastAPI backend exposes endpoints for system information, health monitoring, customer purchase prediction, and product recommendations.
+
+### Endpoint Summary
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Returns basic API information. |
+| `GET` | `/health` | Checks API and model loading status. |
+| `POST` | `/predict` | Predicts customer purchase behavior. |
+| `POST` | `/recommend` | Generates similar product recommendations. |
+
+### 1. Home
 
 ```http
 GET /
 ```
-
-Returns basic information about the API.
 
 Example response:
 
@@ -326,17 +441,13 @@ Example response:
 }
 ```
 
----
-
-## Health Check
+### 2. Health Check
 
 ```http
 GET /health
 ```
 
-Checks whether the recommendation and prediction system has been loaded successfully.
-
-Example:
+Example response:
 
 ```json
 {
@@ -346,17 +457,15 @@ Example:
 }
 ```
 
----
-
-## Purchase Prediction
+### 3. Customer Purchase Prediction
 
 ```http
 POST /predict
 ```
 
-Accepts customer browsing information and returns the purchase prediction.
+Accepts customer browsing information and returns a purchase prediction.
 
-The response can contain:
+Example response:
 
 ```json
 {
@@ -367,15 +476,13 @@ The response can contain:
 }
 ```
 
-The exact request fields depend on the Pydantic schema defined in:
+The exact request fields are defined in:
 
 ```text
 schemas/user_input.py
 ```
 
----
-
-## Product Recommendation
+### 4. Product Recommendation
 
 ```http
 POST /recommend
@@ -383,7 +490,7 @@ POST /recommend
 
 Accepts a product StockCode and the desired number of recommendations.
 
-Example request:
+**Example request:**
 
 ```json
 {
@@ -392,7 +499,7 @@ Example request:
 }
 ```
 
-Example response:
+**Example response:**
 
 ```json
 {
@@ -410,9 +517,9 @@ Example response:
 
 ---
 
-# 💾 Model Serialization
+## 💾 Model Serialization & Deployment
 
-The trained prediction pipeline and recommendation system are stored together in:
+The trained prediction pipeline and recommendation system are serialized into a single Pickle file:
 
 ```text
 customer_purchase_recommendation.pkl
@@ -420,17 +527,15 @@ customer_purchase_recommendation.pkl
 
 The saved object contains:
 
-* Purchase prediction pipeline
-* Product similarity matrix
-* Product information
-* Model performance metrics
-* Best model name
+- Customer purchase prediction pipeline
+- Product similarity matrix
+- Product information
+- Model performance metrics
+- Selected model name
 
-This allows the FastAPI application to load the trained system without retraining the models every time the API starts.
+This allows the FastAPI application to load the trained machine learning system without repeating the training process every time the application starts.
 
----
-
-# 🔐 Model Loading
+### Model Loading
 
 The `CustomerSystem` class is defined separately in:
 
@@ -438,97 +543,109 @@ The `CustomerSystem` class is defined separately in:
 model/customer_system.py
 ```
 
-This is important because the class is serialized inside the pickle file.
-
 The API loads the saved system through:
 
 ```text
 model/predict.py
 ```
 
----
-
-# 🧪 Model Evaluation
-
-The classification models are evaluated using:
-
-### Accuracy
-
-Measures the percentage of correctly classified observations.
-
-### Precision
-
-Measures how many predicted purchasers were actually purchasers.
-
-### Recall
-
-Measures how many actual purchasers were correctly identified.
-
-### F1 Score
-
-Provides a balance between Precision and Recall.
-
-The model with the highest F1 Score is selected as the final model.
+Keeping the class definition in its original module is important because the serialized Pickle object references that class during deserialization.
 
 ---
 
-# 🛠️ Technologies Used
+## 📈 Model Evaluation
 
-| Technology        | Usage                   |
-| ----------------- | ----------------------- |
-| Python            | Programming language    |
-| Pandas            | Data processing         |
-| NumPy             | Numerical operations    |
-| Scikit-learn      | Machine learning        |
-| XGBoost           | Gradient boosting model |
-| FastAPI           | REST API                |
-| Pydantic          | API validation          |
-| Uvicorn           | API server              |
-| Pickle            | Model serialization     |
-| Cosine Similarity | Product recommendation  |
+The classification models are evaluated using four performance metrics.
+
+| Metric | Purpose |
+|---|---|
+| **Accuracy** | Measures the proportion of correctly classified observations. |
+| **Precision** | Measures how many predicted purchasers were actual purchasers. |
+| **Recall** | Measures how many actual purchasers were correctly identified. |
+| **F1 Score** | Balances precision and recall. |
+
+The final purchase prediction model is selected based on the highest F1 Score.
 
 ---
 
-# 🎯 Use Cases
+## 🎯 Potential Applications
 
-This system can be used in e-commerce applications for:
+Insight AI can support several e-commerce use cases:
 
-* Customer purchase prediction
-* Customer behavior analysis
-* Product recommendations
-* Personalized shopping experiences
-* Cross-selling
-* Product discovery
-* E-commerce decision support
-
----
-
-# 🔮 Future Improvements
-
-Possible future improvements include:
-
-* Deploying the API to a cloud platform
-* Adding a Streamlit frontend
-* Adding user authentication
-* Using collaborative filtering
-* Implementing hybrid recommendations
-* Adding customer-specific recommendations
-* Tracking recommendation performance
-* Adding model monitoring
-* Using a database instead of static files
-* Containerizing the application with Docker
-* Adding automated model retraining
+- Customer purchase likelihood estimation
+- Customer behavior analysis
+- Product discovery
+- Similar product recommendations
+- Cross-selling opportunities
+- Personalized shopping experiences
+- E-commerce decision support
 
 ---
 
-# 👨‍💻 Author
+## 🗺️ Roadmap
 
-**safi hamid**
+Potential improvements for future versions:
 
-Machine Learning / Data Science Project
+- [ ] Customer-specific product recommendations
+- [ ] Collaborative filtering
+- [ ] Hybrid recommendation system
+- [ ] Recommendation performance tracking
+- [ ] Model performance monitoring
+- [ ] Automated model retraining
+- [ ] Database integration instead of static files
+- [ ] Docker containerization
+- [ ] Expanded customer behavior analytics
 
 ---
 
-# 📄 License
+## 🤝 Contributing
+
+Contributions, suggestions, bug reports, and feature requests are welcome.
+
+1. Fork the repository.
+2. Create a feature branch:
+
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
+
+3. Commit your changes:
+
+   ```bash
+   git commit -m "Add amazing feature"
+   ```
+
+4. Push your branch:
+
+   ```bash
+   git push origin feature/amazing-feature
+   ```
+
+5. Open a Pull Request.
+
+---
+
+## 📄 License
 
 This project is intended for educational and portfolio purposes.
+
+---
+
+## 👤 Author
+
+**Safi Hamid**
+
+Machine Learning / Data Science
+
+- 🌐 [Live Application — Insight AI](https://isnght-mijhta1qx-acme-4a68.vercel.app)
+- 💻 [GitHub — safi-datascientist](https://github.com/safi-datascientist)
+
+---
+
+<div align="center">
+
+**If you find Insight AI interesting, consider giving the repository a ⭐**
+
+*Insight AI · Predictive Analytics & Product Intelligence · 2026*
+
+</div>
