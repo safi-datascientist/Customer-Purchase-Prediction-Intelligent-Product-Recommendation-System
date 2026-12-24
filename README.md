@@ -13,10 +13,9 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Model-189F7A?style=for-the-badge)](https://xgboost.readthedocs.io/)
 
-[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Features](#features) · [Architecture](#architecture) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Roadmap](#roadmap)
+[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Features](#features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Machine Learning](#machine-learning-components) · [Datasets](#datasets) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Model Evaluation](#model-evaluation) · [Roadmap](#roadmap)
 
 </div>
-
 ---
 
 ## 🛍️ Overview
