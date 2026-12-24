@@ -13,11 +13,13 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Model-189F7A?style=for-the-badge)](https://xgboost.readthedocs.io/)
 
-[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Features](#features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Machine Learning](#machine-learning-components) · [Datasets](#datasets) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Model Evaluation](#model-evaluation) · [Roadmap](#roadmap)
+[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Machine Learning](#machine-learning-components) · [Datasets](#datasets) · [Project Structure](#project-structure) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Model Deployment](#model-serialization-deployment) · [Model Evaluation](#model-evaluation) · [Applications](#potential-applications) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license) · [Author](#author)
 
 </div>
+
 ---
 
+<a id="overview"></a>
 ## 🛍️ Overview
 
 **Insight AI** is an end-to-end machine learning platform designed to help e-commerce businesses understand customer purchasing behavior and discover relationships between products.
@@ -37,6 +39,7 @@ The system also provides purchase probabilities, prediction confidence, model pe
 
 ---
 
+<a id="features"></a>
 ## ✨ Features
 
 | | Feature | Description |
@@ -56,6 +59,7 @@ The system also provides purchase probabilities, prediction confidence, model pe
 
 ---
 
+<a id="architecture"></a>
 ## 🏗️ Architecture
 
 Insight AI combines two independent machine learning workflows behind a unified FastAPI backend.
@@ -68,26 +72,24 @@ flowchart TB
     API --> P[Customer Purchase Prediction]
     API --> R[Product Recommendation]
 
-    subgraph Prediction Pipeline
-        D1[Online Shoppers Intention]
-        D1 --> PP[Preprocessing]
+    subgraph PPL["Prediction Pipeline"]
+        D1[Online Shoppers Intention] --> PP[Preprocessing]
         PP --> ML[ML Model Comparison]
         ML --> BEST[Best Model Selection]
         BEST --> PR[Purchase Prediction]
         PR --> PROB[Purchase Probability]
     end
 
-    subgraph Recommendation Pipeline
-        D2[Online Retail Dataset]
-        D2 --> CLEAN[Data Cleaning]
+    subgraph RPL["Recommendation Pipeline"]
+        D2[Online Retail Dataset] --> CLEAN[Data Cleaning]
         CLEAN --> MATRIX[Customer-Product Matrix]
         MATRIX --> TRANS[Product-Customer Matrix]
         TRANS --> SIM[Cosine Similarity]
         SIM --> TOP[Top-N Recommendations]
     end
 
-    P --> Prediction Pipeline
-    R --> Recommendation Pipeline
+    P --> PPL
+    R --> RPL
 
     PROB --> API
     TOP --> API
@@ -115,6 +117,7 @@ flowchart TB
 
 ---
 
+<a id="tech-stack"></a>
 ## 🧰 Tech Stack
 
 | Layer | Technology |
@@ -134,6 +137,7 @@ flowchart TB
 
 ---
 
+<a id="machine-learning-components"></a>
 ## 🧠 Machine Learning Components
 
 ### 1. Customer Purchase Prediction
@@ -179,21 +183,21 @@ The dataset includes customer browsing and session information:
 
 ```text
 Raw Dataset
-     ↓
+    ↓
 Train/Test Split
-     ↓
+    ↓
 Categorical Encoding
-     ↓
+    ↓
 Numerical Scaling
-     ↓
+    ↓
 Feature Selection
-     ↓
+    ↓
 Model Training
-     ↓
+    ↓
 Model Evaluation
-     ↓
+    ↓
 Best Model Selection
-     ↓
+    ↓
 Purchase Prediction
 ```
 
@@ -227,25 +231,25 @@ Rather than recommending products based only on their descriptions, the system a
 
 ```text
 Online Retail Dataset
-        ↓
+       ↓
 Data Cleaning
-        ↓
+       ↓
 Remove Missing Customer IDs
-        ↓
+       ↓
 Remove Invalid Quantities
-        ↓
+       ↓
 Remove Invalid Prices
-        ↓
+       ↓
 Remove Cancelled Orders
-        ↓
+       ↓
 Customer-Product Matrix
-        ↓
+       ↓
 Transpose Matrix
-        ↓
+       ↓
 Cosine Similarity
-        ↓
+       ↓
 Find Similar Products
-        ↓
+       ↓
 Top-N Recommendations
 ```
 
@@ -280,6 +284,7 @@ Each recommendation includes:
 
 ---
 
+<a id="datasets"></a>
 ## 📊 Datasets
 
 ### Online Shoppers Intention
@@ -313,6 +318,7 @@ The dataset is cleaned before generating the customer-product interaction matrix
 
 ---
 
+<a id="project-structure"></a>
 ## 📁 Project Structure
 
 ```text
@@ -343,6 +349,7 @@ Insight-AI/
 
 ---
 
+<a id="quick-start"></a>
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -353,13 +360,12 @@ Insight-AI/
 
 ### 1. Clone the Repository
 
+Replace `REPOSITORY-NAME` with the actual name of your GitHub repository.
+
 ```bash
 git clone https://github.com/safi-datascientist/REPOSITORY-NAME.git
-
 cd REPOSITORY-NAME
 ```
-
-Replace `REPOSITORY-NAME` with your actual GitHub repository name.
 
 ### 2. Create a Virtual Environment
 
@@ -411,6 +417,7 @@ Use Swagger UI to test purchase prediction and product recommendation endpoints.
 
 ---
 
+<a id="api-reference"></a>
 ## 📡 API Reference
 
 The FastAPI backend exposes endpoints for system information, health monitoring, customer purchase prediction, and product recommendations.
@@ -516,6 +523,7 @@ Accepts a product StockCode and the desired number of recommendations.
 
 ---
 
+<a id="model-serialization-deployment"></a>
 ## 💾 Model Serialization & Deployment
 
 The trained prediction pipeline and recommendation system are serialized into a single Pickle file:
@@ -552,6 +560,7 @@ Keeping the class definition in its original module is important because the ser
 
 ---
 
+<a id="model-evaluation"></a>
 ## 📈 Model Evaluation
 
 The classification models are evaluated using four performance metrics.
@@ -567,6 +576,7 @@ The final purchase prediction model is selected based on the highest F1 Score.
 
 ---
 
+<a id="potential-applications"></a>
 ## 🎯 Potential Applications
 
 Insight AI can support several e-commerce use cases:
@@ -581,6 +591,7 @@ Insight AI can support several e-commerce use cases:
 
 ---
 
+<a id="roadmap"></a>
 ## 🗺️ Roadmap
 
 Potential improvements for future versions:
@@ -597,6 +608,7 @@ Potential improvements for future versions:
 
 ---
 
+<a id="contributing"></a>
 ## 🤝 Contributing
 
 Contributions, suggestions, bug reports, and feature requests are welcome.
@@ -624,12 +636,14 @@ Contributions, suggestions, bug reports, and feature requests are welcome.
 
 ---
 
+<a id="license"></a>
 ## 📄 License
 
 This project is intended for educational and portfolio purposes.
 
 ---
 
+<a id="author"></a>
 ## 👤 Author
 
 **Safi Hamid**
