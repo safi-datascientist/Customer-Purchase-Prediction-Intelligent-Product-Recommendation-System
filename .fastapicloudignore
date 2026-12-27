@@ -1,0 +1,10 @@
+
+venv/
+venv50/
+__pycache__/
+.ipynb_checkpoints/
+.mypy_cache/
+*.ipynb
+*.xlsx
+frontend.py
+top_10_recommendations.csv

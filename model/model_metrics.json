@@ -1,0 +1,40 @@
+{
+  "best_model": "Gradient Boosting",
+  "models": [
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.901460,
+      "precision": 0.726384,
+      "recall": 0.583770,
+      "f1_score": 0.647315
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.898621,
+      "precision": 0.722973,
+      "recall": 0.560209,
+      "f1_score": 0.631268
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.888483,
+      "precision": 0.668770,
+      "recall": 0.554974,
+      "f1_score": 0.606581
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.854420,
+      "precision": 0.530667,
+      "recall": 0.520942,
+      "f1_score": 0.525760
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.871452,
+      "precision": 0.773109,
+      "recall": 0.240838,
+      "f1_score": 0.367265
+    }
+  ]
+}

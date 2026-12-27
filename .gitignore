@@ -1,0 +1,18 @@
+venv50/
+.mypy_cache/
+__pycache__/
+*.pyc
+.env
+.git/
+*.ipynb
+Online Retail.xlsx
+.env
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+
+*.csv
+
+*.csv
