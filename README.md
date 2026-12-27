@@ -13,7 +13,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Model-189F7A?style=for-the-badge)](https://xgboost.readthedocs.io/)
 
-[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Machine Learning](#machine-learning-components) · [Datasets](#datasets) · [Project Structure](#project-structure) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Model Deployment](#model-serialization-deployment) · [Model Evaluation](#model-evaluation) · [Applications](#potential-applications) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license) · [Author](#author)
+[**Live Application**](https://isnght-mijhta1qx-acme-4a68.vercel.app) · [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Machine Learning](#machine-learning-components) · [Datasets](#datasets) · [Project Structure](#project-structure) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Claude MCP](#mcp-server) · [Model Deployment](#model-serialization-deployment) · [Model Evaluation](#model-evaluation) · [Applications](#potential-applications) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license) · [Author](#author)
 
 </div>
 
@@ -336,6 +336,7 @@ Insight-AI/
 │   └── user_input.py
 │
 ├── app.py
+├── servers.py
 ├── fix_pickle.py
 ├── check_models.py
 │
@@ -520,6 +521,115 @@ Accepts a product StockCode and the desired number of recommendations.
     ]
 }
 ```
+
+---
+
+<a id="mcp-server"></a>
+## 🔌 Use Insight AI in Claude (MCP)
+
+The API is also exposed as an MCP server (`servers.py`), so Claude can call the prediction and recommendation endpoints as tools.
+
+<div align="center">
+
+[![Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/download)
+[![Claude Web](https://img.shields.io/badge/Claude%20Web-191919?style=for-the-badge&logo=anthropic&logoColor=white)](https://claude.ai)
+[![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://modelcontextprotocol.io)
+[![FastMCP](https://img.shields.io/badge/FastMCP-1C7FA8?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://gofastmcp.com)
+[![FastMCP Gateway](https://img.shields.io/badge/FastMCP%20Gateway-070E10?style=for-the-badge&logo=prefect&logoColor=white)](https://horizon.prefect.io)
+[![uv](https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![mcp--remote](https://img.shields.io/badge/mcp--remote-CB3837?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/mcp-remote)
+[![GitHub Repo](https://img.shields.io/badge/GitHub%20Repo-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/safi-datascientist/Customer-Purchase-Prediction-Intelligent-Product-Recommendation-System)
+
+</div>
+
+| Method | Best for | What you need |
+|---|---|---|
+| [Local](#mcp-local) | Development on your own PC | Claude Desktop, uv |
+| [Connector](#mcp-connector) | Claude web and desktop | A deployed server URL |
+| [Proxy](#mcp-proxy) | Reaching the deployed server through a config file | Claude Desktop, Node.js |
+
+<a id="mcp-local"></a>
+### 1. Local setup (Claude Desktop)
+
+1. Clone the project and install its packages:
+
+   ```bash
+   git clone https://github.com/safi-datascientist/Customer-Purchase-Prediction-Intelligent-Product-Recommendation-System.git
+   cd Customer-Purchase-Prediction-Intelligent-Product-Recommendation-System
+   uv sync
+   ```
+
+2. In Claude Desktop, open **Settings → Developer → Edit Config**.
+3. Add this to `claude_desktop_config.json`, using your own folder path:
+
+   ```json
+   {
+     "mcpServers": {
+       "insight-ai": {
+         "command": "uv",
+         "args": [
+           "--directory",
+           "C:\\path\\to\\project",
+           "run",
+           "fastmcp",
+           "run",
+           "servers.py"
+         ]
+       }
+     }
+   }
+   ```
+
+4. Quit Claude Desktop completely (also from the system tray), then reopen it.
+
+On macOS, use a path such as `/Users/you/project`.
+
+<a id="mcp-connector"></a>
+### 2. Custom connector (remote server)
+
+First deploy the repo on [FastMCP Gateway](https://horizon.prefect.io) with branch `main` and entrypoint `servers.py:mcp`. The deployed server URL is `https://insightai.fastmcp.app/mcp`.
+
+1. In Claude, open **Customize → Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Paste your server URL, including `/mcp`, and continue.
+4. Check the name and authentication settings, then click **Add**.
+5. Click **Connect** and sign in if asked.
+
+On Team and Enterprise plans, an owner must add the connector first. See [Claude's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+<a id="mcp-proxy"></a>
+### 3. Proxy method (mcp-remote)
+
+`mcp-remote` runs on your PC and forwards Claude Desktop's requests to the deployed server. Install [Node.js](https://nodejs.org), then add this to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "insight-ai-proxy": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://insightai.fastmcp.app/mcp"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop. If a browser window opens, sign in to approve access.
+
+If your config already has `mcpServers`, add the new entry inside it instead of creating a second block.
+
+### Try it
+
+Ask Claude: *"Using Insight AI, recommend 5 products similar to stock code 85123A."*
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Server doesn't appear | Check the JSON for missing commas, then fully restart Claude Desktop. |
+| `uv` or `npx` not found | Use the full path to the program. On Windows, find it with `where uv` or `where npx`. |
+| `No module named ...` | Run `uv sync`, or add the package with `uv add`. |
+| Connector fails | Confirm the URL ends in `/mcp` and the latest deployment succeeded. |
 
 ---
 
